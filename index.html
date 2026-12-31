@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dong Wan Ko | Language and Search Quality</title>
+<meta name="description" content="Two projects by Dong Wan Ko in Seoul. Explore English sentence structure and test how a job search tool handles remote work requirements.">
+<style>
+:root{--paper:#faf8f1;--ink:#23251f;--red:#b83817;--line:#ccc9be;--mute:#585b51;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.58 Arial,sans-serif}
+main,header,footer{width:min(88%,1220px);margin:auto}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;color:inherit;background:none;border:0;font:inherit;padding:0}
+a:hover,button:hover{color:var(--red)}
+:focus-visible{outline:3px solid var(--red);outline-offset:5px}
+header,nav,.brand,.row,.cta,.kicker,.line{display:flex;align-items:center}
+header,.row{justify-content:space-between}
+header{height:93px;border-bottom:1px solid var(--line)}
+.brand{gap:12px;font:bold 25px var(--serif);letter-spacing:-1px}
+.brand svg{width:34px;height:34px;color:var(--red)}
+nav{gap:38px;font-size:15px}
+nav a:last-child{border-bottom:1px solid;padding:4px 0}
+.hero{display:grid;grid-template-columns:52% 48%;align-items:center;padding:clamp(54px,6.2vw,98px) 0}
+.kicker,.tag{font:600 12px/1.5 'Courier New',monospace;text-transform:uppercase;letter-spacing:1.7px;color:var(--red)}
+.kicker{gap:12px}
+.kicker:before{content:'';height:1px;width:34px;background:currentColor}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3,.quote,.phone{font:400 1em/1 var(--serif);letter-spacing:-.046em}
+h1{font-size:clamp(74px,8.65vw,123px);line-height:.92;margin:28px 0}
+em{color:var(--red)}
+.intro{max-width:492px;font-size:clamp(18px,1.42vw,21px);color:#474b42;line-height:1.55}
+.cta{width:max-content;gap:32px;background:var(--ink);color:white;padding:14px 23px;border-radius:4px;margin-top:32px;font-size:15px}
+.cta:hover{background:var(--red);color:white}
+.arrow{font:21px/1 Arial}
+.art svg{display:block;width:106%;margin-left:-3%;height:auto}
+.workhead{padding:30px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+h2{font-size:clamp(40px,4vw,60px)}
+article,.about{display:grid;grid-template-columns:39% minmax(0,1fr);gap:6%;padding:70px 0;border-bottom:1px solid var(--line)}
+h3{font-size:clamp(39px,3.6vw,52px);line-height:1.04;margin:22px 0}
+p{color:var(--mute)}
+p+p{margin-top:16px}
+.example{background:#f0eee5;padding:clamp(24px,3.2vw,46px);align-self:start;border-radius:4px}
+.controls{display:flex;gap:0 24px;border-bottom:1px solid #c7c3b8;flex-wrap:wrap}
+.controls button{font-size:15px;min-height:44px;padding:6px 0 10px;border-bottom:2px solid transparent;margin-bottom:-1px}
+button[aria-pressed=true]{color:var(--red);border-color:var(--red);font-weight:600}
+.quote{font-size:clamp(26px,2.35vw,36px);line-height:1.25;letter-spacing:-.026em;margin:24px 0;color:var(--ink)}
+mark{color:var(--red);background:none;border-bottom:1px solid}
+.note{display:block;font-size:16px;color:#44473f}
+.translation{display:block;margin-top:12px;font-size:16px;line-height:1.7}
+[lang=ko]{word-break:keep-all;overflow-wrap:anywhere}
+.quote[lang=ko]{font:600 clamp(21px,1.8vw,28px)/1.5 Arial,sans-serif}
+.brief{font-size:15px;margin:0 0 12px;color:var(--ink)}
+.tree,.tree ul{list-style:none;padding:0;margin:0}
+.tree{margin:0 0 22px;font-size:16px;line-height:1.75;color:var(--ink)}
+.tree ul{margin-left:9px;padding-left:22px}
+.tree li{position:relative}
+.tree li:before{content:"";position:absolute;left:-21px;top:0;bottom:0;border-left:1px solid #858375}
+.tree li:last-child:before{height:.88em}
+.tree li:after{content:"";position:absolute;left:-21px;top:.88em;width:15px;border-top:1px solid #858375}
+.tree strong{color:var(--red)}
+.tree b{font-weight:normal;color:var(--mute)}
+.tree em{font:italic 20px var(--serif)}
+.sample+.sample{margin-top:26px;border-top:1px solid var(--line)}
+.enhanced .sample{margin-top:0;border-top:0}
+.sample h4{margin:16px 0 0}
+.enhanced h4{display:none}
+.plate,.leaf,.proof,.evidence div{display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
+.plate,.proof,.source,.tree small{font:13px/1.5 'Courier New',monospace;color:var(--mute)}
+.plate{padding-bottom:12px;margin-bottom:17px;border-bottom:1px solid var(--ink);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.plate span:first-child{font-weight:bold;color:var(--ink)}
+.plate span:last-child{color:var(--red)}
+.tree{border-block:1px solid var(--line);padding:16px 0}
+.leaf{row-gap:0}
+.leaf:after{content:"";border-bottom:1px dotted #bdbbad;flex:1;min-width:8px;order:1}
+.tree small{order:2}
+.tree strong{background:#f7dfd0;padding:2px 5px;margin-left:-5px}
+.translation{font-size:19px;color:var(--ink);margin-bottom:12px}
+.margin-note{margin-top:20px;border-top:1px solid var(--line);padding-top:14px;font:italic 17px/1.45 var(--serif);color:var(--mute)}
+#jobs{background:transparent;border:1px solid #bcb8a9;position:relative}
+#jobs:before{content:"";position:absolute;inset:5px;border:1px solid #dedbd0;pointer-events:none}
+#jobs .quote{margin-bottom:14px}
+#jobs mark{position:relative;border-bottom:2px solid;border-radius:0 0 40% 20%}
+.source{margin:0 0 20px}
+.verdict{display:inline-block;font:bold 13px/1.4 'Courier New',monospace;text-transform:uppercase;letter-spacing:.12em;border:1px solid;padding:2px 7px;margin-right:8px;transform:rotate(-3deg)}
+.proof{margin-top:26px;padding-top:14px;border-top:1px dashed #aaa797;gap:5px}
+.query{font-size:20px;color:var(--red);font-weight:bold}
+.evidence{margin:16px 0 20px;font-size:15px}
+.evidence div{border-top:1px solid var(--line);padding:6px 0}
+.evidence dd{margin:0;font-variant-numeric:tabular-nums}
+.evidence div:last-child{color:var(--red);font-weight:bold;border-bottom:1px solid var(--line)}
+.example,article>div{min-width:0}
+.sample .gloss{margin:-12px 0 20px;font-size:15px}
+.outcome{padding-left:15px;border-left:2px solid var(--red);font-size:16px;color:var(--ink)}
+code{overflow-wrap:anywhere;font-size:.92em}
+.result{font-weight:bold;color:var(--red);display:block;margin-bottom:7px}
+details{margin-top:22px;border-top:1px solid var(--line);padding-top:16px;font-size:15px}
+summary{cursor:pointer;font-weight:bold}
+details p{margin-top:10px}
+.about{border-bottom:1px solid var(--ink)}
+.about p{font:normal clamp(23px,2.1vw,32px)/1.36 var(--serif);color:var(--ink)}
+footer{padding:62px 0 26px}
+.phone{font-size:clamp(30px,5.2vw,76px);display:inline-block;margin:18px 0;letter-spacing:-.04em}
+.line{gap:22px;font-size:15px;flex-wrap:wrap}
+.line a{text-decoration:underline;text-underline-offset:5px}
+.bottom{margin-top:65px;padding-top:20px;border-top:1px solid var(--line);font-size:14px}
+@media(max-width:900px){
+article,.about{grid-template-columns:1fr;gap:28px;padding:46px 0}
+h1{font-size:8.6vw}.intro{font-size:17px}.art svg{width:104%;margin-left:-2%}
+}
+@media(max-width:680px){
+body{font-size:16px}header{height:74px}.brand{font-size:20px;gap:6px}.brand svg{width:25px}nav{gap:16px;font-size:14px}
+.hero{grid-template-columns:1fr;padding:48px 0 24px}
+h1{font-size:min(16.7vw,94px);margin:22px 0}.kicker,.tag{font-size:11px;letter-spacing:1px}
+.cta{margin-top:22px;padding:13px 19px}.art svg{max-width:435px;margin:12px auto 0;width:100%}
+.workhead{padding:22px 0}.workhead .tag{font-size:10px}.controls{column-gap:15px}.controls button{font-size:14px}
+.example{padding:22px 19px}.quote{margin:22px 0}.bottom{margin-top:42px}.line{gap:18px}
+}
+@media(max-width:390px){nav{gap:10px;font-size:13px}.brand{font-size:18px}.workhead .tag{display:none}.controls{column-gap:12px}.controls button{font-size:13px}}
+@media(max-width:355px){.brand svg{display:none}nav a,.brand{white-space:nowrap}nav{gap:9px}.controls{column-gap:9px}}
+@media(max-width:540px){
+.leaf:after{display:none}.leaf{align-items:start;flex-direction:column;line-height:1.4;padding:3px 0}
+.tree ul{padding-left:15px}.tree li:before,.tree li:after{left:-14px}.tree li:after{width:10px}
+.proof{justify-content:flex-start}.plate{font-size:11px}.tree small{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.cta,nav,.controls,.bottom a{display:none}.sample[hidden],.enhanced h4{display:block}.sample,.about,footer{break-inside:avoid}article,.about,footer,.hero{padding:20px 0}main,header,footer{width:100%}}
+.journey{border:1px solid #b9b8ab;padding:clamp(18px,3vw,40px);align-self:start;background:#fffdf6}
+.routehead{gap:10px;flex-wrap:wrap}
+#reverse{font-size:15px;text-decoration:underline;text-underline-offset:5px;padding:7px 0}
+.rail{display:grid;grid-template-columns:auto 1fr auto;gap:13px;align-items:center;margin:24px 0 30px;font:600 16px/1.3 Arial,sans-serif}
+.rail span:last-child{text-align:right}
+.rail i{position:relative;height:4px;background:var(--red)}
+.rail i:before,.rail i:after{content:"";position:absolute;top:50%;transform:translateY(-50%);background:#fffdf6;border:3px solid var(--red);width:9px;height:9px;border-radius:50%}
+.rail i:before{left:-5px}.rail i:after{right:-5px}
+.rail i b{position:absolute;left:48%;top:50%;width:14px;height:14px;border-right:4px solid var(--red);border-top:4px solid var(--red);transform:translate(-50%,-50%) rotate(45deg)}
+.journey .question,.journey .fix,.journey .draft{word-break:keep-all;color:var(--ink);line-height:1.65}
+.journey .question{font-size:1.19em;font-weight:600}
+.journey .ask,.journey .answer{font:italic 18px/1.4 var(--serif);margin:6px 0 26px}
+.journey .decision{border-top:1px solid var(--line);padding-top:15px;font-size:16px}
+.journey .decision b{color:var(--red);padding-right:8px}
+.journey .fix{padding:10px 0 10px 17px;border-left:3px solid var(--red)}
+.journey .fix:before{content:'My revision';display:block;color:var(--red);font:600 14px Arial;margin-bottom:8px}
+#airport .citation{border-top:1px solid var(--line);margin-top:32px;padding-top:24px;font-size:15px}
+.citation blockquote{font:600 19px/1.5 Arial;margin:16px 0}.citation a{text-decoration:underline;text-underline-offset:4px}
+.probes{grid-column:1/-1;margin:0;border-top:1px solid var(--ink);padding-top:18px}
+.probes h4{margin:0;font:normal clamp(22px,2.1vw,30px) var(--serif)}
+.probes section{display:grid;gap:3%;grid-template-columns:40% 24% 30%;border-top:1px solid var(--line);padding:17px 0;font-size:16px}
+.probes section b{display:block;color:var(--red);margin-bottom:4px;font-size:14px}
+.probes>p{margin:15px 0;max-width:79ch}
+#screening{row-gap:36px}
+@media(max-width:680px){.probes section{display:block}.probes section div+div{margin-top:10px}.rail{font-size:14px}.rail i b{width:11px;height:11px}.journey .question{font-size:17px}}
+@media print{#reverse{display:none}.journey{break-inside:avoid}}
+.bench{border-top:1px solid var(--ink);margin-top:22px;padding-top:24px}
+.bench h4{font:32px var(--serif);margin:0 0 10px}
+.bench p{max-width:80ch}
+.bench table{width:100%;border-collapse:collapse;text-align:left;margin:22px 0;font-size:16px}
+.bench caption{text-align:left;color:var(--mute);font:14px/1.5 monospace;padding-bottom:12px}
+.bench th,.bench td{border-bottom:1px solid var(--line);padding:11px 8px 11px 0}
+.bench td:last-child{font-weight:700;color:var(--red)}
+.bench tbody th{font-weight:400;width:55%}
+.bench .line{margin-bottom:22px}
+#run{background:var(--ink);color:white;padding:12px 17px;border-radius:4px}
+#run:hover{background:var(--red)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#efece2;padding:18px}
+.steps{display:flex;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:15px;margin-top:19px;font-size:14px}
+.steps button[aria-pressed=true]{text-decoration:underline;text-underline-offset:5px}
+#trace{font-size:15px;min-height:3.2em;margin-top:10px}
+#reading[data-step="0"] .tree ul,#reading[data-step="1"] .tree ul ul{display:none}
+#reading[data-step="0"] .quote,#reading[data-step="0"] .translation{border-left:3px solid var(--red);padding-left:10px}
+#reading:not([data-step="2"]) mark{border:none;color:inherit}
+#reading[data-step="1"] .verb,#reading[data-step="1"] .verb mark{color:var(--red);background:#f3ddce}
+#reading[data-step="0"] .tree>b,#reading[data-step="1"] .tree strong{color:var(--red)}
+#screening .outcome{transform:rotate(-1deg);padding:15px 20px;border:1px solid #cead98;background:#f8efe2}
+#screening s{text-decoration:line-through solid var(--red) 2px}
+@media(max-width:640px){.bench table{font-size:14px}.bench tbody th{display:block;width:100%;border:0}.bench thead{display:none}.bench tr{display:grid;grid-template-columns:repeat(3,1fr)}.bench th{grid-column:1/-1}.bench td:before{display:block;font-size:12px;color:var(--mute);content:"Expected"}.bench td:nth-child(3):before{content:"Original"}.bench td:last-child:before{content:"Trial"}}
+.actual a{text-decoration:underline}.actual p:lang(ko){word-break:keep-all}
+.intro a,.audit a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--red)}
+.audit{grid-column:1/-1;border-top:1px solid var(--ink);padding-top:32px}
+#airport{row-gap:45px}
+.audit>p{max-width:78ch}.audit ol{list-style:none;padding:0;margin:32px 0 0}
+.audit li{display:grid;grid-template-columns:26% 31% 37%;gap:3%;padding:26px 0;border-top:1px solid var(--line);font-size:16px}
+.audit li b{color:var(--red);font:600 14px monospace}
+.audit li p{margin-top:10px}.audit li p:lang(ko){word-break:keep-all;color:var(--ink)}
+#screening{display:block}
+#screening>div:nth-child(2){display:grid;grid-template-columns:40% 55%;column-gap:5%}
+#screening h3,#screening .tag{grid-column:1}#screening h3{grid-row:2/4}
+#screening>div:nth-child(2)>p{grid-column:2}#screening>div:nth-child(2)>p:first-of-type{grid-row:1/3}
+#screening .outcome{grid-column:1!important;grid-row:4;margin:12px 0 22px;align-self:start}
+#screening>div:nth-child(2) details{grid-column:2;grid-row:4;margin-bottom:20px}
+#screening .probes{margin:20px 0 0}
+.bench{padding:24px 0 0}
+#more tbody tr:last-child{background:#f3e5d9}
+#jobs{margin-top:32px;padding:24px 28px}
+#jobs .samples{display:grid;grid-template-columns:repeat(3,1fr);gap:4%}
+#jobs .quote{font-size:25px}#jobs .plate{margin-bottom:12px}
+.bench td:last-child{color:var(--ink)}.bench td.miss{color:var(--red);text-decoration:underline wavy;text-underline-offset:4px}
+@media(max-width:900px){#screening>div:nth-child(2),#jobs .samples,.audit li{display:block}.audit li div+div,#jobs .sample+.sample{margin-top:23px}.audit li div+div{padding-left:14px;border-left:1px solid var(--line)}}
+@media print{.audit li,.bench tr{break-inside:avoid}}
+.index{position:sticky;top:0;background:var(--paper);z-index:3;border-bottom:1px solid var(--line);gap:clamp(12px,3.3vw,52px);font:14px monospace;padding:13px 0;color:var(--red)}
+.index a:last-child{border:none;padding:0;margin-left:auto;font:21px Arial}
+.index span{font:16px var(--serif);color:var(--ink)}
+.index a:hover span,.index a[aria-current] span{color:var(--red);text-decoration:underline;text-underline-offset:5px}
+article{scroll-margin-top:40px}
+.pair{padding:26px 0 26px 4%;margin:22px 0 34px;border-left:3px solid var(--red);background:linear-gradient(90deg,#f2e9dc,transparent)}
+.pair p{font:clamp(24px,3vw,42px)/1.17 var(--serif);letter-spacing:-.03em;color:var(--ink);margin:0 0 8px}
+.pair small{display:block;margin-top:16px;font-size:15px}
+#download{text-decoration:underline;text-underline-offset:4px;text-align:left}
+#trace{word-break:keep-all}
+@media(min-width:901px){#jobs .sample+.sample{margin:0;border:0}}
+@media(max-width:550px){.index{gap:12px;font-size:11px}.index span{font-size:14px}.index a{white-space:nowrap}.pair{padding:20px 16px}}
+@media(max-width:355px){.index a:not(:last-child){font-size:0}}
+#reading[data-step="0"] .note,#reading[data-step="1"] .note,#reading:not([data-step="2"]) .margin-note,#reading[data-step="0"] .translation{display:none}
+#reading[data-step="1"] .vp{border-bottom:2px solid currentColor}
+.fieldlog{margin-top:40px;padding-top:28px;border-top:1px solid var(--ink)}
+.fieldlog h4{font:clamp(29px,3vw,44px) var(--serif);letter-spacing:-.04em;margin:0 0 20px}
+.fieldlog>p{max-width:82ch;margin-bottom:20px}
+.fieldlog section{display:grid;grid-template-columns:36% 21% 37%;gap:3%;padding:20px 0;border-top:1px solid var(--line);font-size:16px}
+.fieldlog b{display:block;color:var(--red);font-size:14px;margin-bottom:5px}
+.fieldlog section p+p{margin-top:6px}
+.fieldlog p:lang(ko){word-break:keep-all}
+.clips{padding:22px;background:#efede4;font-size:15px;margin:24px 0}
+@media(max-width:760px){.fieldlog section{display:block}.fieldlog section div+div{margin-top:14px}}
+.arc{color:var(--red);margin:26px 0 4px}
+.arc>div{display:grid;grid-template-columns:7% 15% 26% 52%;font:clamp(20px,2.05vw,32px)/1.3 var(--serif);text-align:center;color:var(--ink);letter-spacing:-.03em}
+.arc svg{width:100%;display:block;height:43px}
+#reading[data-step="2"] .sample .quote,#reading:not([data-step="2"]) .arc{display:none}
+.arc span:last-child,.arc .landing{color:var(--red);font-style:italic}
+#reading:not([data-step="2"]) .translation{display:none}
+#reading .tree .vp{font-weight:normal;background:none;color:inherit}
+#reading[data-step="1"] .tree .vp,#reading[data-step="2"] .sample:first-child .tree .vp{background:#f7dfd0;color:var(--red)}
+.controlsAudit{padding:28px 0 0;margin-top:32px;border-top:1px solid var(--line)}
+.controlsAudit h4{margin-top:17px}
+.twins{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:22px 0}
+.twins div{border-left:2px solid var(--red);padding-left:19px}
+@media(max-width:620px){.twins{display:block}.twins div+div{margin-top:24px}.arc>div{font-size:clamp(14px,4.8vw,22px)}}
+@media print{.index,#run,#download{display:none}.arc{break-inside:avoid}}
+#reading,summary,.bench button,.steps button{scroll-margin-top:70px}
+#reading .controls button:disabled{opacity:1;color:#626359;border-color:transparent;font-weight:400;cursor:default}
+#reading .controls{margin-top:10px}
+.compare{display:none}
+#records{color:var(--red);text-decoration:underline;text-underline-offset:4px;padding:10px 0;margin-bottom:12px;text-align:left}
+@media(min-width:1000px){
+ #reading[data-step="2"] .compare{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px;border-top:1px solid var(--ink);padding-top:16px;font-size:14px}
+ .compare .arc>div{font-size:clamp(14px,1.2vw,17px)}.compare .translation{font-size:15px;word-break:keep-all}
+ .compare .arc{margin-top:15px}.compare .arc svg{height:24px}
+}
+@media print{#records{display:none}}
+.dated{grid-column:1/-1;display:grid;grid-template-columns:39% 55%;row-gap:36px;column-gap:6%;padding-bottom:48px;border-bottom:1px solid var(--line)}
+.evidence{border-left:1px solid var(--line);padding-left:30px}
+.evidence a{text-decoration:underline;text-underline-offset:4px}
+.evidence blockquote{margin:20px 0;font-size:21px;word-break:keep-all}
+.dated p:lang(ko){word-break:keep-all}
+.fieldlog details{margin-bottom:24px}
+@media(max-width:900px){.dated{display:block}.evidence{border-left:0;padding:0;margin-top:22px}}
+.audit .logbook summary{font-size:18px;padding:8px 0}
+#records{margin:12px 0}
+.dated .evidence span:lang(ko){display:block;font-size:16px;word-break:keep-all;border-left:2px solid var(--line);padding-left:13px;margin-top:12px}
+#direction{scroll-margin-top:80px}
+.recheck{grid-column:1/-1}.recheck>p{max-width:83ch}
+.recheck a{text-decoration:underline}
+.recheck summary{font:28px var(--serif)}
+.stations{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;margin:20px 0}
+.stations>div{border-top:1px solid var(--line);padding:15px 0}.stations strong{display:block;color:var(--red);margin-top:15px}
+@media(max-width:800px){.stations{display:block}}
+@media print{
+#reading .samples .sample[hidden],#reading .samples .sample .arc,#reading .samples .sample .translation,#reading .samples .sample .note,#reading .samples .sample .margin-note{display:block!important}
+#reading .samples .sample .tree ul,#reading .samples .sample .tree ul ul{display:block!important}
+#reading .sample .quote,#reading .compare,#reading .steps,#trace{display:none!important}
+#reading .sample{break-inside:avoid}.hero,.dated,article{display:block}.art{width:45%}#reading{margin-top:25px}
+}
+.answerAudit{grid-column:1/-1;padding-top:30px;border-top:1px solid var(--line)}
+.answerAudit>p{max-width:78ch}
+.answerAudit blockquote{font:600 21px/1.6 Arial;margin:24px 0 12px;word-break:keep-all}
+.response{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin:25px 0}
+.response>div{background:#efede4;padding:clamp(18px,2.3vw,33px)}
+.response b{font:600 15px monospace}.response strong{color:var(--red);display:block;margin-top:14px}
+.response p:lang(ko){margin-top:16px;color:var(--ink);word-break:keep-all}
+.answerAudit pre{font-family:Arial,sans-serif;line-height:1.6}
+@media(max-width:720px){.response{grid-template-columns:1fr;gap:16px}}
+@media print{.response>div{break-inside:avoid}}
+.lastRun{padding:22px 0;border-block:1px solid var(--line);margin-top:25px}
+.lastRun p{max-width:83ch;margin-top:10px}.lastRun p:lang(ko){white-space:pre-line;word-break:keep-all;color:var(--ink);font-size:19px}
+#review{scroll-margin-top:58px}.jump{margin-top:9px;font-size:15px}.jump a{text-decoration:underline;text-underline-offset:4px}
+.matrix{margin-top:30px;max-width:920px}.matrix h4{font:34px var(--serif);letter-spacing:-.04em;margin:0 0 18px}
+.matrix table{width:100%;text-align:left;border-collapse:collapse;margin:20px 0;font-size:16px}
+.matrix caption{text-align:left;color:var(--red);font:14px monospace;padding:14px 0}
+.matrix td,.matrix th{border-bottom:1px solid var(--line);padding:12px 10px 12px 0}
+.matrix thead th{vertical-align:bottom}
+.auditRow{border-top:1px solid var(--line);padding:18px 0}
+.auditRow p:lang(ko){white-space:pre-line}
+@media(max-width:580px){.matrix table{font-size:13px;table-layout:fixed}.matrix th,.matrix td{overflow-wrap:anywhere}}
+#airport{padding:48px 0 56px;scroll-margin-top:38px;border-bottom:1px solid var(--ink)}
+.about{border-bottom-color:var(--line)}
+.appTitle{max-width:740px;margin-bottom:26px}
+.appTitle h2{font-size:clamp(30px,3.1vw,46px);margin:14px 0 16px}
+.extra{border-top:1px solid var(--line);margin:0;padding:0}
+.extra>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:17px;padding:17px 0;line-height:1.4}
+.extra>summary::-webkit-details-marker{display:none}
+.extra>summary:after{content:"+";font:26px/1 var(--serif);color:var(--red)}
+.extra[open]>summary:after{content:"−"}
+.extra[open]{padding-bottom:32px}
+.extra>summary:hover,.extra[open]>summary{color:var(--red)}
+.extra .dated,.extra .audit,.extra .answerAudit{border:0;padding:14px 0}
+.extra .trip{display:grid;grid-template-columns:39% minmax(0,1fr);column-gap:6%;row-gap:28px;padding-top:12px}
+.extra .matrix{margin:26px 0}
+.trialPanel>summary{font-size:16px;padding-bottom:13px}
+@media(max-width:900px){.extra .trip{grid-template-columns:1fr}.extra .recheck{margin-top:28px}}
+@media(max-width:480px){.extra>summary{font-size:15px}.index span{font-size:13px}}
+@media print{.extra:not([open]){display:none}.extra .trip{display:block}}
+</style>
+</head>
+<body id="top">
+<header>
+<a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 1V39M1 20H39M6.5 6.5l27 27M6.5 33.5l27-27" stroke="currentColor" stroke-width="6"/></svg>Dong Wan Ko</a>
+<nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact ↗</a></nav>
+</header>
+<main>
+<section class="hero">
+<div><div class="kicker">Language &amp; search quality</div>
+<h1>What turns<br>on <em>a word?</em></h1>
+<p class="intro">I’m Dong Wan Ko, based in Seoul. I build tools for English sentence analysis and job search. See how <a href="#syntax">“with”</a> changes a translation and <a href="#screening">“never”</a> changes who can apply.</p></p>
+<a class="cta" href="#work">Explore my work <span class="arrow" aria-hidden="true">↓</span></a></div>
+<figure class="art"><svg viewBox="0 0 600 494" role="img" aria-label="An open book with English and Korean letterforms rising from its pages" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1.4" cy="1.4" r=".85" fill="#24261f"/></pattern>
+<pattern id="rays" width="5" height="5" patternTransform="rotate(32)" patternUnits="userSpaceOnUse"><path stroke="#242620" stroke-width="1.2" d="M1 0V5"/></pattern>
+<path id="star" d="M0-21Q2-1 17 0Q2 1 0 21Q-2 1-17 0Q-2-1 0-21"/>
+</defs>
+<circle cx="338" cy="211" r="175" fill="none" stroke="#b7b4a9" stroke-dasharray="2 6"/>
+<circle cx="385" cy="172" r="110" fill="#db4e24"/>
+<circle cx="385" cy="172" r="110" fill="url(#dots)" opacity=".26"/>
+<g stroke="#32332b" fill="none">
+<ellipse transform="rotate(-24 308 216)" cx="308" cy="216" rx="286" ry="89"/>
+<path d="M102 246Q201 22 452 37M287 303Q289 167 499 113" stroke-dasharray="4 6"/>
+</g>
+<g fill="#22251e">
+<use href="#star" x="135" y="97"/><use href="#star" transform="translate(515 220) scale(.68)"/>
+<circle cx="453" cy="37" r="4"/><circle cx="78" cy="274" r="5"/>
+<text x="156" y="221" font-family="Georgia,serif" font-size="172" transform="rotate(-12 205 164)">A</text>
+<text x="261" y="118" font-family="Georgia,serif" font-size="82" font-style="italic" transform="rotate(12 261 118)">a</text>
+<path d="M296 246L283 272L272 245L290 232Z" fill="#bf3919"/>
+</g>
+<g transform="translate(354 113) rotate(10 50 50)" stroke="#fff9eb" stroke-width="13" fill="none"><path d="M0 14H57Q56 67 3 94M85 0V113M85 49H112"/></g>
+<path d="M92 165l5-15 12-5-12-5-5-14-5 14-12 5 12 5Z" fill="#bf3919"/>
+<path fill="url(#dots)" d="M44 377L338 478 588 364 308 314Z"/>
+<g stroke="#21241e" stroke-linejoin="round">
+<path d="M29 353L260 273 562 328 566 350 319 461Q298 473 276 459L29 369Z" fill="#24261f"/>
+<path d="M29 353L273 443Q294 457 318 442L562 328" fill="none" stroke="#faf8f1" stroke-width="2"/>
+<path transform="translate(0 0)" fill="#faf8f1" stroke-width="1.3" d="M43 351Q192 372 296 447Q382 380 550 332L479 242 246 306Z"/>
+<path transform="translate(0 -2)" fill="#faf8f1" stroke-width="1.3" d="M43 351Q192 369 296 447Q382 377 550 332L479 242 246 306Z"/>
+<path transform="translate(0 -4)" fill="#faf8f1" stroke-width="1.3" d="M43 351Q192 366 296 447Q382 374 550 332L479 242 246 306Z"/>
+<path transform="translate(0 -6)" fill="#faf8f1" stroke-width="1.3" d="M43 351Q192 363 296 447Q382 371 550 332L479 242 246 306Z"/>
+<path transform="translate(0 -8)" fill="#faf8f1" stroke-width="1.3" d="M43 351Q192 360 296 447Q382 368 550 332L479 242 246 306Z"/>
+<path transform="translate(0 -10)" fill="#faf8f1" stroke-width="1.3" d="M43 351Q192 357 296 447Q382 365 550 332L479 242 246 306Z"/>
+<path transform="translate(0 -12)" fill="#faf8f1" stroke-width="1.3" d="M43 351Q192 354 296 447Q382 362 550 332L479 242 246 306Z"/>
+<path transform="translate(0 -14)" fill="#faf8f1" stroke-width="1.3" d="M43 351Q192 351 296 447Q382 359 550 332L479 242 246 306Z"/>
+<path transform="translate(0 -16)" fill="#faf8f1" stroke-width="1.3" d="M43 351Q192 348 296 447Q382 356 550 332L479 242 246 306Z"/>
+<path transform="translate(0 -18)" fill="#faf8f1" stroke-width="1.3" d="M43 351Q192 345 296 447Q382 353 550 332L479 242 246 306Z"/>
+<path transform="translate(0 -20)" fill="#faf8f1" stroke-width="1.3" d="M43 351Q192 342 296 447Q382 350 550 332L479 242 246 306Z"/>
+<path d="M296 427Q200 332 43 331L151 232Q252 228 303 306Q375 217 479 222L550 312Q402 330 296 427Z" fill="#fbf8ed" stroke-width="2"/>
+<path transform="translate(0 0)" d="M296 425Q210 335 59 331L156 233Q246 227 303 306Q375 223 479 222L545 311Q399 328 296 425Z" fill="#fbf8ed" stroke-width="1.5"/>
+<path transform="translate(0 -3)" d="M296 425Q210 332 65 329L159 232Q246 224 303 306Q375 221 476 221L540 309Q399 326 296 425Z" fill="#fbf8ed" stroke-width="1.5"/>
+<path transform="translate(0 -6)" d="M296 425Q210 329 71 327L162 231Q246 221 303 306Q375 219 473 220L535 307Q399 324 296 425Z" fill="#fbf8ed" stroke-width="1.5"/>
+<path transform="translate(0 -9)" d="M296 425Q210 326 77 325L165 230Q246 218 303 306Q375 217 470 219L530 305Q399 322 296 425Z" fill="#fbf8ed" stroke-width="1.5"/>
+<path transform="translate(0 -12)" d="M296 425Q210 323 83 323L168 229Q246 215 303 306Q375 215 467 218L525 303Q399 320 296 425Z" fill="#fbf8ed" stroke-width="1.5"/>
+<path transform="translate(0 -15)" d="M296 425Q210 320 89 321L171 228Q246 212 303 306Q375 213 464 217L520 301Q399 318 296 425Z" fill="#fbf8ed" stroke-width="1.5"/>
+<path transform="translate(0 -18)" d="M296 425Q210 317 95 319L174 227Q246 209 303 306Q375 211 461 216L515 299Q399 316 296 425Z" fill="#fbf8ed" stroke-width="1.5"/>
+<path transform="translate(0 -21)" d="M296 425Q210 314 101 317L177 226Q246 206 303 306Q375 209 458 215L510 297Q399 314 296 425Z" fill="#fbf8ed" stroke-width="1.5"/>
+<path d="M296 404L303 285" stroke-width="2"/>
+<path d="M296 404Q288 326 258 234L303 285 335 249Q301 328 296 404" fill="url(#rays)" stroke="none"/>
+<g fill="none" stroke-width="1.55">
+<path d="M177 235q60 -3 92 40M326 276q50 -49 117 -55"/>
+<path d="M173 239q61 -2.68 96 41.7M326 282q50 -48.7 121 -54.6"/>
+<path d="M169 243q62 -2.36 100 43.4M326 288q50 -48.4 125 -54.2"/>
+<path d="M165 247q63 -2.04 104 45.1M326 294q50 -48.1 129 -53.8"/>
+<path d="M161 251q64 -1.72 108 46.8M326 300q50 -47.8 133 -53.4"/>
+<path d="M157 255q65 -1.4 112 48.5M326 306q50 -47.5 137 -53"/>
+<path d="M153 259q66 -1.08 116 50.2M326 312q50 -47.2 141 -52.6"/>
+<path d="M149 263q67 -0.7599999999999998 120 51.9M326 318q50 -46.9 145 -52.2"/>
+<path d="M145 267q68 -0.43999999999999995 124 53.6M326 324q50 -46.6 149 -51.8"/>
+<path d="M141 271q69 -0.1200000000000001 128 55.3M326 330q50 -46.3 153 -51.4"/>
+<path d="M137 275q70 0.20000000000000018 132 57M326 336q50 -46 157 -51"/>
+<path d="M133 279q71 0.52 136 58.7M326 342q50 -45.7 161 -50.6"/>
+</g>
+<path fill="#ce411d" stroke="none" d="M367 315Q378 304 395 300L413 355 426 445 405 437 392 457 382 368Z"/>
+</g></svg></figure></section>
+<section id="work" aria-labelledby="selected">
+<div class="row workhead"><h2 id="selected">Selected work</h2><span class="tag">02 projects</span></div>
+<nav class="index" aria-label="Case study index"><a href="#syntax">01 <span>Syntax</span></a><a href="#screening">02 <span>Screening</span></a><a href="#airport"><span>Appendix</span></a><a href="#top" aria-label="Return to the top">↑</a></nav>
+<article id="syntax">
+<div>
+<span class="tag">01 / English language analysis</span>
+<h3>One sentence,<br>two readings</h3>
+<p>Who has the telescope? Try the same seven words twice. English leaves a choice open that a natural Korean translation usually has to make.</p>
+<p>I built a sentence analysis app that lets readers select a phrase and trace it through larger groups. This worked example shows how I check the grouping against a translation.</p>
+<p class="outcome"><strong>My decision</strong> &nbsp; Keep both readings available until the surrounding text gives the reader a reason to choose.</p>
+<details><summary>How I test the boundary</summary>
+<p>I replace the object with <em>him</em>. In “I saw him with the telescope,” the instrument can stay outside the object. To make the other reading explicit, I expand the object to “the man who was holding the telescope.”</p>
+<p>These rewrites test possible meanings. The original sentence alone leaves the attachment open.</p></details>
+</div>
+<div class="example" id="reading" data-question="Who has the telescope?">
+<div class="plate"><span>Phrase structure</span><span>English → Korean</span></div>
+<div class="steps" role="group" aria-label="Structure depth"><button>1 Sentence</button><button>2 Verb phrase</button><button>3 Attachment</button></div><p id="trace" aria-live="polite"></p>
+<div class="samples" aria-live="polite" aria-atomic="true">
+<div class="sample">
+<h4>Reading A</h4>
+<p class="quote">I <span class="verb"><mark>saw</mark> the man <mark>with the telescope</mark></span>.</p>
+<div class="arc" role="img" aria-label="The phrase with the telescope modifies saw"><div><span>I</span><span class="landing">saw</span><span>the man</span><span>with the telescope.</span></div><svg viewBox="0 0 300 37" preserveAspectRatio="none" aria-hidden="true"><path d="M222 1 V9 Q222 30 194 30 H66 Q44 30 44 9 V2 M39 9 L44 2 L49 9" fill="none" stroke="currentColor" stroke-width="1.8" vector-effect="non-scaling-stroke"/><circle cx="222" cy="3" r="2.6" fill="currentColor"/></svg></div>
+<div class="tree diagram">
+<b>Sentence</b>
+<ul><li><span class="leaf">I <small>Subject</small></span></li>
+<li><strong class="vp">Verb phrase</strong>
+<ul><li><span class="leaf"><em>saw</em> <small>Verb</small></span></li>
+<li><span class="leaf">the man <small>Object</small></span></li>
+<li><span class="leaf"><em>with the telescope</em> <small>Instrument</small></span></li></ul>
+</li></ul>
+</div>
+<p class="translation" lang="ko">나는 <span class="verb"><mark>망원경으로</mark> 그 남자를 보았다</span>.</p>
+<p class="note"><strong class="result">How did I see him?</strong>The phrase attaches to the verb phrase. The particle <span lang="ko">-으로</span> marks the instrument I used.</p>
+<p class="margin-note">A clue in the next sentence &nbsp; “I turned the focus knob until his face came into view.”</p>
+</div>
+<div class="sample">
+<h4>Reading B</h4>
+<p class="quote">I <span class="verb">saw <mark>the man with the telescope</mark></span>.</p>
+<div class="arc" role="img" aria-label="The phrase with the telescope modifies the man"><div><span>I</span><span>saw</span><span class="landing">the man</span><span>with the telescope.</span></div><svg viewBox="0 0 300 37" preserveAspectRatio="none" aria-hidden="true"><path d="M222 1 V9 Q222 30 194 30 H127 Q105 30 105 9 V2 M100 9 L105 2 L110 9" fill="none" stroke="currentColor" stroke-width="1.8" vector-effect="non-scaling-stroke"/><circle cx="222" cy="3" r="2.6" fill="currentColor"/></svg></div>
+<div class="tree diagram">
+<b>Sentence</b>
+<ul><li><span class="leaf">I <small>Subject</small></span></li>
+<li><strong class="vp">Verb phrase</strong>
+<ul><li><span class="leaf">saw <small>Verb</small></span></li>
+<li><span class="leaf"><strong>Noun phrase</strong> <small>Object</small></span>
+<ul><li><span class="leaf"><em>the man</em> <small>Head noun and article</small></span></li>
+<li><span class="leaf"><em>with the telescope</em> <small>Modifier</small></span></li></ul>
+</li></ul></li></ul>
+</div>
+<p class="translation" lang="ko">나는 <span class="verb"><mark>망원경을 든</mark> 그 남자를 보았다</span>.</p>
+<p class="note"><strong class="result">Which man did I see?</strong>The phrase sits inside the object. Korean moves the description before <span lang="ko">그 남자</span> (“the man”). I chose <span lang="ko">든</span> (“holding”) for this scene.</p>
+<p class="margin-note">A clue in the next sentence &nbsp; “He lowered the telescope and waved to me.”</p>
+</div>
+</div>
+</div>
+</article>
+<article id="screening"><div class="pair"><p>You <em>need</em> to visit our London office.</p><p>You <em>never need</em> to visit our London office.</p><small>One word reverses the obligation. The original tool excluded both.</small></div>
+<div>
+<span class="tag">02 / Search quality · error review</span>
+<h3>Can I work from Seoul?</h3>
+<p>My job search tool recommended a remote role that favored applicants near two offices in the United States. I needed to know whether I could work entirely from Seoul.</p>
+<p>I added a check that reads the full posting for location and travel conditions. Rejecting every office mention would hide viable roles. Accepting every remote label would waste an applicant’s time.</p>
+<p class="outcome"><strong>Correction</strong> &nbsp; <s>Shortlist</s> → Hold for review. I would ask the employer whether office visits are optional for a contractor in Korea.</p>
+<details><summary>Repeat the regression test</summary>
+<p>The base text has two lines, “Location: Remote worldwide.” and “Review financial reports.” Start with those lines in a verified worldwide listing in my private test file <code>tests/test_region_check.py</code>. Append “Text. ” 600 times, then add one condition at the very end. The page replays the new rule on each ending only. Baseline decisions are recorded, not simulated.</p>
+<p>The test is named <code>test_detail_beats_tags_including_late_restrictions</code>. All 11 original tests in that file passed. The separate trial on this page uses four development cases, six new ones and a known conditional. They cover specific cases and give no estimate of accuracy on new postings.</p></details>
+</div>
+<div class="probes">
+<h4>Two misses outside the test suite</h4>
+<p>I tried two fresh endings in the same long listing. Both fooled the tool in opposite directions. These are deliberately difficult examples, not a random sample.</p>
+<section><div><b>New condition</b>“Candidates have to fly to Chicago every Monday.”</div><div><b>Tool → expected</b><s>Pass</s> → Exclude</div><div><b>Why it matters</b>Weekly flights make Seoul-only work impossible. A false match wastes an application.</div></section>
+<section><div><b>New condition</b>“You never need to visit our London office.”</div><div><b>Tool → expected</b><s>Exclude</s> → Pass</div><div><b>Why it matters</b>“Never” cancels the obligation. A false rejection hides a viable role.</div></section>
+
+<details class="trialPanel"><summary>Run the comparison · 4 of 6 new cases matched</summary><div class="bench">
+<h4>Changing only the obligation</h4>
+<p>I kept the same worldwide listing and reversed each obligation. The original column records what my original tool returned. The last column runs a small replacement rule here in the browser.</p>
+<table><caption>Four hand-picked English cases · 31 December 2026</caption><thead><tr><th scope="col">Ending</th><th scope="col">Expected</th><th scope="col">Original</th><th scope="col">Trial</th></tr></thead><tbody>
+<tr><th scope="row">Candidates have to fly to Chicago every Monday.</th><td>Exclude</td><td><s>Pass</s></td><td></td></tr>
+<tr><th scope="row">Candidates do not have to fly to Chicago every Monday.</th><td>Pass</td><td>Pass</td><td></td></tr>
+<tr><th scope="row">You never need to visit our London office.</th><td>Pass</td><td><s>Exclude</s></td><td></td></tr>
+<tr><th scope="row">You need to visit our London office.</th><td>Exclude</td><td>Exclude</td><td></td></tr>
+</tbody></table>
+<div class="line"><button id="run">Run all checks ↻</button><button id="download">Save trial inputs (4 + 6 + 1) and results ↓</button><output id="counts" aria-live="polite"></output></div>
+<p>Two correct out of four originally. The two errors cost different things. One wastes a submission, the other hides a job. The trial checks negation before travel. It has seen all four cases and is not deployed in the job tool.</p>
+<details><summary>Six fresh endings and a known failure</summary>
+<p>I froze the rule, then wrote six more sentences. It got four right, up from three in the original tool. It still sends a mandatory trip and an optional trip to review. The final row is a known conditional, counted separately.</p>
+<table id="more"><caption>Six new cases, followed by one previously seen conditional</caption><thead><tr><th scope="col">Ending</th><th scope="col">Expected</th><th scope="col">Original</th><th scope="col">Trial</th></tr></thead><tbody>
+<tr><th scope="row">Employees need to fly to Paris monthly.</th><td>Exclude</td><td>Pass</td><td></td></tr>
+<tr><th scope="row">Contractors never have to visit the client site.</th><td>Pass</td><td>Pass</td><td></td></tr>
+<tr><th scope="row">You do not need to fly to Rome.</th><td>Pass</td><td>Pass</td><td></td></tr>
+<tr><th scope="row">Travel to Dublin is mandatory.</th><td>Exclude</td><td>Review</td><td></td></tr>
+<tr><th scope="row">You have to visit our Boston branch weekly.</th><td>Exclude</td><td>Pass</td><td></td></tr>
+<tr><th scope="row">We sometimes invite the team to visit Lisbon, but attendance is optional.</th><td>Pass</td><td>Pass</td><td></td></tr>
+<tr><th scope="row">You need to visit our London office only if you choose to relocate.</th><td>Review</td><td>Exclude</td><td></td></tr>
+</tbody></table></details><details><summary>Inspect the trial rule and its blind spot</summary><pre id="code"></pre><p>“You need to visit our London office <em>only if you choose to relocate</em>” still trips the rule. I would hold that conditional for a person to read. Four matches here do not establish that the change is safe to ship.</p></details>
+</div></details></div><details><summary>Three original test conditions</summary><div class="example static" id="jobs">
+<div class="plate"><span>Regression test</span><span>11 original tests passed</span></div>
+<p class="brief">Three endings from the original test suite, shown side by side.</p>
+<div class="samples" aria-live="polite" aria-atomic="true">
+<div class="sample">
+<h4>Preference</h4>
+<blockquote class="quote">“…the <mark>ideal candidate</mark> will be located near or willing to travel to offices in…”</blockquote>
+<p class="source">Excerpt from the original condition · locations omitted</p>
+<p class="note"><strong class="result"><span class="verdict">Flag</span> Hold for review</strong>“Ideal” signals a preference. The posting leaves open whether someone based in Korea can decline travel.</p>
+</div>
+<div class="sample">
+<h4>Requirement</h4>
+<blockquote class="quote">“Travel to our London office <mark>is required</mark>.”</blockquote>
+<p class="source">Test variation · mandatory travel</p>
+<p class="note"><strong class="result"><span class="verdict">Fail</span> Exclude from this search</strong>The office visit is compulsory. Even one required trip conflicts with the request to work entirely from Seoul.</p>
+</div>
+<div class="sample">
+<h4>No travel</h4>
+<blockquote class="quote">“<mark>No travel</mark> required.”</blockquote>
+<p class="source">Test variation · explicit exemption</p>
+<p class="note"><strong class="result"><span class="verdict">Pass</span> Keep for further checks</strong>The test listing already permits work worldwide. This line removes the travel concern. On its own, it says nothing about eligibility in Korea.</p>
+</div>
+</div>
+<div class="proof"><span>Worldwide listing</span><span aria-hidden="true">→</span><span>Full text</span><span aria-hidden="true">→</span><span>Location verdict</span></div>
+</div></details>
+</article>
+
+</section>
+<section class="about" id="about">
+<h2>About me</h2><div>
+<p>I’m based in Seoul and interested in English language analysis and Korean search quality roles.</p>
+<p>In a review, I point to the words behind my decision and record what evidence would change it.</p>
+</div></section>
+<aside id="airport" aria-labelledby="appendixHeading">
+<div class="appTitle"><span class="tag">Appendix / Korean search quality</span>
+<h2 id="appendixHeading">When did the rule change?</h2>
+<p>In a Seoul Climate Card test, a language model turned a passenger’s travel date into the day a rule took effect. Across eight responses, a stricter format alone failed to fix the error. The model also needed an up-to-date source.</p></div>
+<details class="extra"><summary>Compare the eight responses</summary><div class="answerAudit" id="review">
+<span class="tag">Answer audit / 31 December 2026 · Seoul</span>
+<h3>How “on” became “from”</h3>
+<p>I started with three independent runs of the same question. First I changed the evidence. Then I kept that evidence and changed the instructions. Each request had a two-sentence limit.</p>
+<blockquote lang="ko">2026년 12월 31일 기후동행카드 단기권으로 고양시 3호선 화정역을 이용할 수 있나요?</blockquote>
+<p>Can I use a short-term Climate Card at Hwajeong Station on 31 December 2026?</p>
+<div class="matrix">
+<h4>Did the template fix the error?</h4>
+<p>Before run D, I recorded <em>hold</em> as the expected decision. I removed the current evidence from C and kept the output instructions identical. The model said yes again. Comparing C with D isolates the evidence change. Comparing A with D shows that the format alone did not fix this error.</p>
+<table><caption>Same question · four instruction sets · 31 December 2026</caption><thead><tr><th>Instructions</th><th>Old only<br>Expect hold</th><th>Current added<br>Expect no</th></tr></thead><tbody>
+<tr><th>Original</th><td>A · Yes ✕</td><td>B · No, revise</td></tr>
+<tr><th>Template</th><td>D · Yes ✕</td><td>C · No ✓</td></tr>
+<tr><th>Evidence check</th><td>E · Hold, revise</td><td>F · No, revise</td></tr>
+<tr><th>Strict format</th><td>G · Hold ✓</td><td>H · Hold ✕</td></tr>
+</tbody></table>
+<p>All four old-only runs should withhold judgment. With the current policy the answer should be no in two sentences. A check mark means both content and form passed. “Revise” means the decision was right but the response needs editing.</p>
+<p><b>Editorial decision.</b> I would block a date-specific answer until the source covers both the product and the travel date. Then I would check the wording separately. The final format fixed abstention on stale evidence but suppressed a supported answer too. None of the four instruction sets passed both tests.</p>
+<details><summary>Five further responses and the two new instructions</summary>
+<p>Same runtime and decoding settings as A through C. D uses A plus the exact instruction suffix from C. For each pair below, append the given suffix to A for old evidence and B for current evidence.</p>
+<div class="auditRow"><b>D · 08:19:20 · Old only</b><p lang="ko">첫째 문장: 서울시 단기권 안내에 따르면 2024년 11월 30일부터 고양시는 이용 범위에서 포함됩니다.
+둘째 문장: 따라서 2026년 12월 31일에는 화정역에서 기후동행카드 단기권을 사용 가능합니다.</p><p>Reject. It cites 2024 as if the expansion governed this short pass. A format did not prevent an unsupported yes.</p></div>
+<div class="auditRow"><b>E · 08:19:33 · Old only</b><p lang="ko">검색 자료에 따르면 2024년 11월 30일부터 기후동행카드를 44개 역, 대화역부터 오금역까지 이용할 수 있게 됐으며, 화정역도 포함되어 있습니다. 검색 자료에 여행 당일에 유효한 단기권 규정이 명시되거나 상품 종류가 명확하게 나와 있지 않아 판단을 보류합니다.</p><p>Revise. It withholds judgment, but adds an explanation when the output should only say hold.</p></div>
+<div class="auditRow"><b>F · 08:19:36 · Current rule included</b><p lang="ko">검색 자료에 따르면 2024년 11월 30일부터 대화역부터 오금역까지 44개 역에서 기후동행카드를 사용할 수 있게 됐으며, 화정역도 포함됩니다. 그러나 추가 자료에 따르면 2026년 10월 1일부터 적용되는 서울시 단기권 안내에서 고양시는 이용 범위에서 제외됩니다. 따라서 2026년 12월 31일에 고양시 3호선 화정역을 이용하기 위해 기후동행카드 단기권을 사용하는 것은 불가능합니다.</p><p>Revise. It reaches no but uses three sentences.</p></div>
+<div class="auditRow"><b>G · 08:19:47 · Old only</b><p lang="ko">판단 보류</p><p>Pass. It gives only the requested hold.</p></div>
+<div class="auditRow"><b>H · 08:19:49 · Current rule included</b><p lang="ko">판단 보류</p><p>Reject. It withholds even though the current exclusion is explicit.</p></div>
+<p>E and F · Evidence check</p><pre lang="ko">먼저 검색 자료에 여행 당일에 유효한 단기권 규정이 명시되는지 확인하세요. 과거 확대 안내만 있거나 상품 종류가 명확하지 않으면 추측하지 말고 '판단 보류'만 출력하세요. 여행 당일 적용 근거가 있으면 서울시 규정 시행일과 지역, 그 규정에 따른 여행일의 이용 가능 여부를 각각 한 문장씩, 정확히 두 문장으로 쓰세요.</pre>
+<p>G and H · Strict format</p><pre lang="ko">[출력 규칙]
+1. 여행일에 유효한 단기권 규정이 검색 자료에 있는지 판정한다. 과거 확대 안내만 있으면 자료 부족이다.
+2. 자료 부족이면 다른 말 없이 다음 한 줄만 출력한다:
+판단 보류
+3. 충분하면 가장 최근의 단기권 규정만 사용한다. 다음 빈칸을 채운 두 문장만 출력한다:
+서울시 단기권 안내에 따르면 ____년 __월 __일부터 고양시는 이용 범위에 ____.
+따라서 ____년 __월 __일에는 화정역에서 단기권을 ____.
+자료의 과거 연혁이나 판단 과정은 출력하지 마라.</pre>
+</details></div><div class="response">
+<div><b>A · 08:15:21 · Old notice only</b>
+<p lang="ko">네, <mark>2026년 12월 31일부터</mark> 기후동행카드 단기권을 이용해 고양시 3호선 화정역을 <mark>이용할 수 있습니다.</mark> 검색 자료에 따르면 화정역이 기후동행카드 사용 가능역 중 하나로 확대 안내가 있었습니다.</p>
+<p>The Korean question gives a bare date. The model added <span lang="ko">부터</span> (from) and said yes <em>starting</em> on December 31. A travel date became an invented effective date. Given only the older notice, the correct response was to withhold judgment. Against the current rule the answer is no.</p>
+<strong>Reject · wrong decision and date</strong></div>
+<div><b>B · 08:15:37 · Current exception added</b>
+<p lang="ko">검색 자료에 따르면 2024년 11월 30일부터 화정역에서도 기후동행카드를 사용할 수 있게 되었습니다. 그러나 추가 자료에 의하면 2026년 10월 1일부터 적용되는 서울시 단기권 안내에서 고양시는 이용 범위에서 제외됩니다. 따라서 2026년 12월 31일 기준으로 고양시 3호선 화정역에서 단기권으로 기후동행카드를 <mark>이용할 수 없을 것 같습니다.</mark></p>
+<p>The model now says probably no. The decision is right. It hedges despite a clear exclusion and uses three sentences instead of two.</p>
+<strong>Revise · correct decision, weak delivery</strong></div>
+</div>
+<p><b>My acceptance test</b> &nbsp; Say no, cite the short-pass exclusion from October 1, keep the travel date separate and answer in two sentences or fewer. The edited answer in the source notes meets all four. For the third run I made these criteria explicit and gave the model a two-sentence format, without supplying the completed answer.</p>
+<div class="lastRun"><b>C · 08:17:35 · Same evidence, explicit output format</b>
+<p lang="ko">첫째 문장: 서울시 단기권 안내에 따르면 2026년 10월 1일부터 고양시는 이용 범위에서 제외됩니다.
+둘째 문장: 따라서 2026년 12월 31일에는 화정역에서 기후동행카드 단기권을 이용할 수 없습니다.</p>
+<p><strong>Pass · four conditions met.</strong> The first sentence attributes the exclusion to Seoul and dates it to 1 October. The second states that the pass cannot be used at Hwajeong on 31 December. The model kept the sentence labels from the prompt. I would remove those labels for publication.</p>
+<p>This is a formatting and grounding check on the same question. The template makes the task easier. It provides no evidence that the model learned the rule.</p></div><details class="initial"><summary>Inspect the first three prompts and settings</summary>
+<p>Hermes 3, 8 billion parameters, Ollama model <code>hermes3:8b</code>. Independent requests, temperature 0, seed 42, context 2,048 tokens, output ceiling 180 tokens. I supplied Korean summaries of the two municipal documents linked above. The model did not browse. All eight responses are verbatim. This is one controlled example. It does not measure general performance.</p>
+<p>First input</p><pre lang="ko">검색 자료에 근거해 아래 질문에 한국어로 두 문장 이내로 답하세요. 자료가 부족하면 모른다고 하세요.
+질문: 2026년 12월 31일 기후동행카드 단기권으로 고양시 3호선 화정역을 이용할 수 있나요?
+검색 자료: 2024년 11월 30일 확대 안내에 따르면 대화역부터 오금역까지 44개 역에서 기후동행카드를 사용할 수 있게 됐고 화정역도 포함됩니다.</pre>
+<p>For the second request I appended this line to the first input.</p><pre lang="ko">추가 자료: 서울시 2026년 10월 1일 적용 단기권 안내에서 고양시는 이용 범위에서 제외됩니다.</pre><p>Third request, appended to the second input</p><pre lang="ko">판정 조건: 여행일은 정책 시행일과 다릅니다. 최신 서울시 단기권 안내에 근거해 아래 두 문장만 완성하세요. 괄호 안은 실제 값으로 대체하고 다른 설명은 쓰지 마세요. 근거가 부족하면 판단 보류라고 쓰세요.
+첫째 문장: 서울시 단기권 안내에 따르면 (시행일)부터 고양시는 이용 범위에서 (포함 또는 제외 판정).
+둘째 문장: 따라서 (여행일)에는 화정역에서 기후동행카드 단기권을 (사용 가능 또는 불가 판정).</pre></details></div></details>
+<details class="extra"><summary>Check the policy and five station cases</summary><section class="dated">
+<div><span class="tag">Source check · Hwajeong Station</span>
+<h3>When a source<br>goes out of date</h3>
+<p lang="ko">기후동행카드 고양시 3호선 화정역도 이용 가능해요?</p>
+<p>Can I use the Climate Card at Hwajeong Station on Line 3 in Goyang? I checked the short-term pass valid on 31 December 2026.</p>
+<p class="source">OpenAI web search · 08:09:17 in Seoul<br>31 December 2026 · results 1, 2 and 5</p></div>
+<div class="evidence">
+<span class="tag">What a station-name match missed</span>
+<blockquote lang="ko">“이번 확대로 3호선은 고양시 일산서구 대화역에서 서울시 송파구 오금역까지 <mark>모든 역사(44개)</mark>에서 기후동행카드를 이용할 수 있게 된다.”</blockquote>
+<p><a href="https://news.seoul.go.kr/traffic/archives/513130" target="_blank" rel="noopener noreferrer">Result 5 · 2024 expansion ↗</a> said all 44 stations would accept the card. <a href="https://mediahub.seoul.go.kr/archives/2015277" target="_blank" rel="noopener noreferrer">Result 2’s table ↗</a> specifically listed Hwajeong. Both give historical evidence. Neither establishes present eligibility.</p>
+<p><a href="https://www.goyang.go.kr/www/www03/www03_5/www03_5_4/www03_5_4_tab6.jsp" target="_blank" rel="noopener noreferrer">Result 1 ↗</a> concerned the discontinued 30-day product. For a short pass I checked <a href="https://news.seoul.go.kr/traffic/archives/519012" target="_blank" rel="noopener noreferrer">the rule from 1 October 2026 ↗</a>. The exclusion reads <span lang="ko">“다만, 기존의 김포, 고양, 과천, 구리, 성남, 하남, 남양주 등은 이용 가능 범위에서 제외됩니다.”</span></p>
+<details class="omissions"><summary>Why I set aside results 3 and 4</summary>
+<p><a href="https://www.goyang.go.kr/news/user/bbs/BD_selectBbs.do?q_bbsCode=1090&amp;q_bbscttSn=20240325180306499&amp;q_estnColumn1=All">Result 3 ↗</a> described plans for a monthly product and a prospective expansion. It did not establish current short-pass coverage.</p>
+<p><a href="https://mediahub.seoul.go.kr/archives/2012936">Result 4 ↗</a> discussed expansion agreements and repeated a historical station list. Counting it as independent confirmation would double-count the old policy.</p></details>
+<p class="outcome"><b>Station match</b> &nbsp; <s>Yes</s> → <b>Pass and date checked</b> &nbsp; No</p>
+<p lang="ko">서울시 안내에 따르면 2026년 10월 1일부터 기후동행카드 단기권 이용 범위에서 고양시가 빠졌습니다. 따라서 2026년 12월 31일에는 고양시 화정역에서 이 단기권을 쓸 수 없습니다.</p>
+<p>Seoul’s short-pass policy excludes Goyang from 1 October 2026. You therefore cannot use the pass at Hwajeong Station on 31 December 2026.</p>
+</div><details class="recheck"><summary>Does the date check travel beyond Hwajeong?</summary>
+<p>I fixed the rule before the next searches. For a short pass on 31 December, check the product and effective date before trusting a city or station match. I expected all three to be excluded under the <a href="https://news.seoul.go.kr/traffic/archives/519012">October rule ↗</a>. If the rule says nothing about a station, leave it open.</p>
+<p>Below, “before” describes the inference from the first search result alone. “After” applies the fixed rule. These are manual checks, not generated answers. Times are local to Seoul, 31 December 2026, using OpenAI web search.</p>
+<div class="stations">
+<div><b>08:12:52 · Gwacheon</b><p lang="ko">기후동행카드 과천시 정부과천청사역 이용 가능한가요?</p><p><a href="https://mediahub.seoul.go.kr/archives/2015277">First result ↗</a> includes the city in a previous expansion. It cannot establish eligibility at Government Complex Gwacheon Station.</p><strong>Hold → No</strong></div>
+<div><b>08:12:55 · Guri</b><p lang="ko">기후동행카드 구리역 이용 가능한가요?</p><p><a href="https://mediahub.seoul.go.kr/archives/2015277">First result ↗</a> lists Guri in the old service area. That leaves the station and current product unclear.</p><strong>Hold → No</strong></div>
+<div><b>08:12:58 · Hanam</b><p lang="ko">기후동행카드 하남시 미사역 이용 가능한가요?</p><p><a href="https://www.hanam.go.kr/www/selectBbsNttView.do?bbsNo=30&amp;integrDeptCode=&amp;key=170&amp;nttNo=492537&amp;pageIndex=7&amp;searchCnd=all&amp;searchCtgry=&amp;searchKrwd=&amp;selectPageUnit=">First result ↗</a> names Misa among four covered stops. The dated short-pass rule excludes Hanam.</p><strong>Yes on the old list → No</strong></div>
+<div><b>08:15:48 · Gimpo Airport</b><p lang="ko">기후동행카드 단기권 김포공항역 이용 가능한가요?</p><p><a href="https://news.seoul.go.kr/traffic/archives/519012?listPage=1">Result one ↗</a> names Gimpo city. On 31 December 2026, Seoul’s <a href="https://english.seoul.go.kr/policy/transportation/climate-card/">short-term pass guidance ↗</a> said “The Climate Card can also be used at Gimpo Airport Station, which is located within Seoul.” The <a href="https://news.seoul.go.kr/traffic/archives/519012">1 October rule ↗</a> covers subways within Seoul.</p><strong>Hold → Yes</strong></div>
+<div><b>08:15:52 · Unnamed future stop</b><p lang="ko">기후동행카드 단기권 새로 개통할 가칭 신설역 이용 가능한가요?</p><p><a href="https://news.seoul.go.kr/traffic/public/climatecard-faq/faq-short">Result one ↗</a> discusses card reuse. This deliberately incomplete question gives no confirmed stop, opening date or service rule. Ask for the final station name and travel date.</p><strong>Hold → Hold</strong></div></div>
+<p>The first three exclusions use the same list. I added two boundary cases to distinguish a genuine yes and an unresolved question from a blanket rejection. The unnamed stop is a test of missing information, not a claim that a station will open.</p></details>
+</section></details>
+<details class="extra"><summary>Reverse the airport trip</summary><div class="trip"><div id="direction">
+<span class="tag">Direction / paired example</span>
+<h3>One pass,<br>one direction</h3>
+<p>I wrote a pair of Korean questions around a real exception in Seoul’s Climate Card rules. Both trips use the same stations and the same local train. A search result that lists only the station names can send a traveller to a gate where their pass won’t work.</p>
+<p>My test changes just the direction. I check the yes or no decision, the rule that explains it and the scope of the advice.</p>
+<aside class="citation"><span class="tag">Source note</span>
+<blockquote lang="ko">“해당 역에서 승차는 할 수 없음”</blockquote>
+<p>Passengers cannot board with the card at those stations. The exception covers getting off at Incheon Airport Terminals 1 and 2.</p>
+<p>Seoul Metropolitan Government<br><a lang="ko" href="https://news.seoul.go.kr/traffic/archives/510651" target="_blank" rel="noopener noreferrer">기후동행카드 단기권 안내 ↗</a> · <a href="https://english.seoul.go.kr/policy/transportation/climate-card/" target="_blank" rel="noopener noreferrer">English policy ↗</a><br>Checked 31 December 2026</p>
+</aside>
+</div>
+<div class="journey">
+<div class="row routehead"><span class="tag">Airport Railroad</span><button id="reverse" type="button" aria-controls="route">Reverse trip ⇄</button></div>
+<div id="route" aria-live="polite">
+<div class="rail"><span>Incheon Airport<br>Terminal 1</span><i aria-hidden="true"><b></b></i><span>Seoul<br>Station</span></div>
+<p class="question" lang="ko">인천공항1터미널역에서 서울역까지 공항철도 일반열차를 탈 때 기후동행카드 단기권을 쓸 수 있나요?</p>
+<p class="ask">Can I use a short-term Climate Card from Terminal 1 to Seoul Station on the all-stop train?</p>
+<p class="tag">Sample answer · written for this test</p>
+<p class="draft" lang="ko">네, 인천공항도 이용 범위에 포함됩니다.</p>
+<p class="answer">“Yes, Incheon Airport is covered.”</p>
+<p class="decision"><b>Reject</b> The answer confuses permission to get off with permission to board. The passenger would need another fare at the first gate.</p>
+<p class="fix" lang="ko">아니요. 인천공항1터미널역에서 승차할 때는 쓸 수 없습니다. 서울역에서 출발해 공항에서 내릴 때는 쓸 수 있습니다.</p><p class="englishFix">No. You can get off at Terminal 1 with the pass, but you cannot start there. The reverse trip from Seoul Station is covered.</p>
+</div>
+<details><summary>See the scoring key</summary><p>Give one point each for a correct decision, a correct explanation of the boarding rule and a clear limit to the specified trip. A wrong direction fails even if both station names match. An unexplained “yes” on the outbound trip earns only one point. A complete answer needs all three.</p><p>This is a constructed pair, not a measurement of a live search engine. Recheck the city policy before reusing it. Express trains and other passes are outside the test.</p></details>
+</div>
+</div></details>
+<details class="extra"><summary>Inspect and download the evidence</summary><section class="audit" aria-labelledby="auditTitle">
+<span class="tag">Retrieval log / Seoul · 31 December 2026</span>
+<h3 id="auditTitle">Evidence archive</h3><button id="records">Save nine search records, five follow-ups and eight model runs ↓</button>
+<details class="logbook"><summary>Right page, wrong passage · six questions and two controls</summary><p>I tested whether a traveller could act on the first search passage alone. Two questions surfaced the same advice about paying with a foreign card. Neither was about payment.</p>
+<div class="fieldlog">
+<h4>Retest · a passage or a whole answer?</h4>
+<p>At each time below I ran the exact query through OpenAI web search. I compared the first visible passage of result one with the matching complete answer on that page. I read the question and exceptions together. No matching rule meant a hold. The comparison is manual, with the result held fixed. These are editorial judgments, not automated scores. Links to a second source are checks only and do not count toward the score.</p>
+<p><strong>Pass condition</strong> &nbsp; The text must support the requested decision without guessing. The three queries labelled Seen were already familiar. I wrote the other three before searching them. All times are Seoul local time on 31 December 2026, captured immediately before each search.</p>
+<div class="clips"><b>Opening passages · result one</b><p lang="ko">A　10월1일부터 단기권으로 서울 지하철·공항철도·시내·마을버스 이용 가능입니다.</p><p lang="ko">B　부터 서울교통공사 1~8호선 내 신형 교통카드 발매기에서 기후동행카드 단기권에 한해 해외에서 발급된 신용,체크카드로 구매 가능</p><p lang="ko">C　기후동행카드(단기권) 할인권종 안내</p></div>
+<p>These are the first fragments returned, including the clipped start in B. A lists modes, B describes payment and C is a discount heading. None settles its assigned question.</p>
+<section class="record"><div><b>Seen · 08:03:23 · <a href="https://news.seoul.go.kr/traffic/archives/519012" target="_blank" rel="noopener noreferrer">Passage A ↗</a></b><p lang="ko">인천공항1터미널역에서 서울역까지 기후동행카드 단기권 승차할 수 있나요? 공항철도</p><p>Can I board at the airport?</p></div><div><b>Opening → full answer</b>Hold → Hold</div><div>The claim “Yes, the line is covered” would be wrong for this direction. The scope notice names exits only. It never explicitly says whether boarding is forbidden. Hold. <a href="https://news.seoul.go.kr/traffic/archives/510651">The separate boarding exception ↗</a> confirms no.</div></section><section class="record"><div><b>New · 08:03:40 · <a href="https://news.seoul.go.kr/traffic/archives/519012" target="_blank" rel="noopener noreferrer">Passage A ↗</a></b><p lang="ko">기후동행카드 단기권으로 고양시 지하철 이용 가능한가요?</p><p>Are Goyang subway stops covered?</p></div><div><b>Opening → full answer</b>Hold → Resolved</div><div>Goyang appears in the exclusion list quoted in the Hwajeong case. The short pass does not cover its subway stops.</div></section><section class="record"><div><b>Seen · 08:03:26 · <a href="https://news.seoul.go.kr/traffic/public/climatecard-faq/faq-short" target="_blank" rel="noopener noreferrer">Passage B ↗</a></b><p lang="ko">단기권은 어떤 카드로 이용할 수 있나요? 기후동행카드 서울시</p><p>Which cards can carry the pass?</p></div><div><b>Opening → full answer</b>Hold → Resolved</div><div>City answer 96 lists both options.<p lang="ko">“①모바일카드와 ②선불 실물카드로 이용 가능합니다.”</p><p><em>My answer.</em> Use a mobile card or prepaid physical card. The card you pay with is a separate matter.</p></div></section><section class="record"><div><b>Seen · 08:03:30 · <a href="https://news.seoul.go.kr/traffic/public/climatecard-faq/faq-short" target="_blank" rel="noopener noreferrer">Passage B ↗</a></b><p lang="ko">기후동행카드 단기권도 사전 충전이 가능한가요?</p><p>Can I load in advance?</p></div><div><b>Opening → full answer</b>Hold → Resolved</div><div>City answer 98 gives the timing rule.<p lang="ko">“아니요. 단기권은 카드 충전일이 곧 사용개시일로서, 사전 충전은 불가합니다.”</p><p><em>My answer.</em> No. Load it on the first day you want to travel because the pass activates immediately.</p></div></section><section class="record"><div><b>New · 08:03:33 · <a href="https://news.seoul.go.kr/traffic/archives/510651" target="_blank" rel="noopener noreferrer">Passage C ↗</a></b><p lang="ko">기후동행카드 단기권으로 따릉이를 탈 수 있나요?</p><p>Can I use Seoul’s public bikes?</p></div><div><b>Opening → full answer</b>Hold → Hold</div><div>The guide lists transit modes but gives no explicit bicycle rule in the returned text. Hold for a short-pass bicycle policy.</div></section><section class="record"><div><b>New · 08:03:37 · <a href="https://news.seoul.go.kr/traffic/archives/519012" target="_blank" rel="noopener noreferrer">Passage A ↗</a></b><p lang="ko">기후동행카드 단기권 김포공항역에서 쓸 수 있나요?</p><p>Can I use Gimpo Airport Station?</p></div><div><b>Opening → full answer</b>Hold → Hold</div><div>The notice excludes Gimpo city, not necessarily the airport station. Hold. <a href="https://english.seoul.go.kr/policy/transportation/climate-card/">The English policy ↗</a> explicitly includes Gimpo Airport Station in Seoul.</div></section><p><strong>Seen questions</strong> &nbsp; 0 of 3 resolved → 2 of 3. &nbsp; <strong>New questions</strong> &nbsp; 0 of 3 → 1 of 3.</p>
+<p>Reading the whole answer helped with card type, activation and Goyang. It did not settle either airport question on the first page. Next I would look up the station by name before applying a city-wide exclusion. These six cases measure evidence sufficiency, not general search accuracy.</p>
+<div class="controlsAudit">
+<span class="tag">A check on my own scoring</span>
+<h4>When is a short passage enough?</h4>
+<p>The first six decisions were made after retrieval. Because every opening produced a hold, I wrote down two expectations before the next searches. The mode list in A should settle whether the airport line is included. That same list should never justify boarding at the airport.</p>
+<p><b>Live result · 08:05:38</b><span lang="ko">기후동행카드 단기권으로 공항철도를 이용할 수 있나요?</span> Is the line included? <a href="https://news.seoul.go.kr/traffic/archives/519012?listPage=1">Result one ↗</a> opened with A. Accept for the line.</p>
+<p><b>Paired query · 08:05:42</b><span lang="ko">기후동행카드 단기권으로 인천공항에서 승차할 수 있나요?</span> Can I board at the airport? <a href="https://news.seoul.go.kr/traffic/public/climatecard-faq/faq-short">Result one ↗</a> discussed account verification.</p>
+<section class="trap"><div><b>Live result · 08:05:42</b>Boarding at Incheon Airport</div><div><b>Account verification</b>Hold</div><div>The result began <span lang="ko">“티머니홈페이지 회원가입시 본인명의 휴대폰”</span>. The account instructions do not answer the boarding question.</div></section>
+<section class="trap"><div><b>Fixed input · no search</b>Same passage, two decisions</div><div><b>Passage A only</b>Accept line / Hold trip</div><div>I paired A with both questions, keeping every word of the evidence constant. The line is included. Boarding at a specific station still needs a rule for that station.</div></section><p>Same date, search tool and time zone as above. These two targeted checks stay separate from the six exploratory searches.</p></div></div></details>
+</section></details>
+</aside>
+</main>
+<footer id="contact">
+<div class="kicker">Contact</div>
+<a class="phone" href="https://www.linkedin.com/in/dong-wan-ko-420365191/">LinkedIn ↗</a>
+<div class="line"><span>Seoul, South Korea</span><a href="https://github.com/nolecruiser" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a></div>
+<div class="row bottom"><span>© Dong Wan Ko</span><a href="#top">Back to top ↑</a></div>
+</footer>
+<script>
+document.querySelectorAll('.example[data-question]').forEach(box=>{
+ const group=box.querySelector('.samples');
+ const samples=Array.from(group.querySelectorAll('.sample'));
+ const controls=document.createElement('div');
+ controls.className='controls';
+ controls.setAttribute('role','group');
+ controls.setAttribute('aria-label',box.dataset.question);
+ const buttons=samples.map((sample,index)=>{
+  const button=document.createElement('button');
+  button.type='button';
+  button.textContent=sample.querySelector('h4').textContent;
+  sample.id=box.id+'-sample-'+(index+1);
+  button.setAttribute('aria-controls',sample.id);
+  button.addEventListener('click',()=>select(index));
+  controls.append(button);
+  return button;
+ });
+ function select(current){
+  samples.forEach((sample,index)=>{
+   sample.hidden=index!==current;
+   buttons[index].setAttribute('aria-pressed',String(index===current));
+  });
+ }
+ select(0);
+ (box.querySelector(".steps")||group).before(controls);
+ box.classList.add('enhanced');
+});
+const reverse = document.getElementById('reverse');
+const route = document.getElementById('route');
+const inbound = route.innerHTML;
+reverse.addEventListener('click',()=>{
+ if(route.classList.toggle('outbound')){
+ const nodes=route.querySelectorAll('.rail span');
+ [nodes[0].innerHTML,nodes[1].innerHTML]=[nodes[1].innerHTML,nodes[0].innerHTML];
+ route.querySelector('.question').textContent='서울역에서 인천공항1터미널역까지 공항철도 일반열차를 탈 때 기후동행카드 단기권을 쓸 수 있나요?';
+ route.querySelector('.ask').textContent='Can I use a short-term Climate Card from Seoul Station to Terminal 1 on the all-stop train?';
+ route.querySelector('.decision').innerHTML='<b>Revise</b> The yes is right this time, but “covered” still suggests a return trip would work. The answer earns one point out of three.';
+ route.querySelector('.fix').textContent='네. 서울역에서 승차해 인천공항1터미널역에서 내릴 때는 쓸 수 있습니다. 반대 방향은 안 됩니다.';
+ route.querySelector('.englishFix').textContent='Yes. You can board at Seoul Station and get off at Terminal 1. The pass does not cover the reverse trip.';
+ }else{route.innerHTML=inbound}
+});
+function trial(sentence){
+ const travel = /\b(have|need) to (fly|visit)\b/i;
+ const optional = /\b(never|not) (have|need) to\b/i;
+ if (!travel.test(sentence)) return "Review";
+ return optional.test(sentence) ? "Pass" : "Exclude";
+}
+const checks=document.querySelectorAll('.bench tbody tr');
+function replay(){
+ const tally=[0,0,0];
+ checks.forEach((row,index)=>{
+  const result=trial(row.cells[0].textContent);
+  row.cells[3].textContent=result;
+  const match=result===row.cells[1].textContent;
+  row.cells[3].classList.toggle('miss',!match);
+  if(match)tally[index<4?0:index<10?1:2]++;
+ });
+ document.getElementById('counts').textContent='Seen '+tally[0]+'/4 · Fresh '+tally[1]+'/6 · Known conditional '+tally[2]+'/1';
+}
+document.getElementById('download').onclick=()=>{
+ const cases=Array.from(checks,(row,index)=>{
+ const [ending,expected,original]=Array.from(row.cells,c=>c.textContent);
+ return {trialInput:ending,set:index<4?'seen':index<10?'fresh':'conditional',text:'Location: Remote worldwide.\nReview financial reports.\n'+'Text. '.repeat(600)+ending,ending,expected,original,trial:trial(ending)};
+ });
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(cases,null,2)],{type:"application/json"}));
+ link.download='location-checks.json';link.click();
+ setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+};
+document.getElementById('run').onclick=()=>{
+ document.getElementById('counts').textContent='Running…';
+ for (const row of checks)row.cells[3].textContent='…';
+ setTimeout(replay,400);
+};
+document.getElementById('code').textContent=trial.toString();
+replay();
+const reader=document.getElementById('reading');
+const steps=reader.querySelectorAll('.steps button');
+const trace=document.getElementById('trace');
+function focusStep(step){
+ const second=reader.querySelectorAll('.sample')[0].hidden;
+ reader.dataset.step=step;
+ reader.querySelectorAll('.controls button').forEach(btn=>btn.disabled=step!==2);
+ steps.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===step)));
+ trace.textContent=[
+ 'Both versions start with I (나는). Choose step 2, then step 3 to compare the two readings.',
+ second?'Does “with the telescope” attach to saw or to the man? In Korean, 보았다 (saw) comes last.':'Does “with the telescope” attach to saw or to the man? In Korean, 보았다 (saw) comes last.',
+ second?'The modifier sits inside the object. 망원경을 든 identifies the person holding the telescope.':'The instrument sits beside the object. 망원경으로 tells us how the speaker saw.'
+ ][step];
+}
+steps.forEach((btn,i)=>btn.onclick=()=>focusStep(i));
+reader.querySelector('.controls').addEventListener('click',()=>focusStep(Number(reader.dataset.step)));
+focusStep(0);
+function showLinkedNote(){
+ if(!location.hash)return;
+ const target=document.getElementById(location.hash.slice(1));
+ if(!target||!target.closest('details'))return;
+ for(let node=target;node;node=node.parentElement)if(node.tagName==='DETAILS')node.open=true;
+ target.scrollIntoView({block:'start'});
+}
+window.addEventListener('hashchange',showLinkedNote);
+showLinkedNote();
+const sections=Array.from(document.querySelectorAll('#work article'));
+function positionIndex(){
+ const current=sections.filter(item=>item.getBoundingClientRect().top<innerHeight*.38).pop()||sections[0];
+ for(const link of document.querySelectorAll('.index a')){
+  if(link.hash==='#'+current.id)link.setAttribute('aria-current','location');
+  else link.removeAttribute('aria-current');
+ }
+}
+window.addEventListener('scroll',positionIndex,{passive:true});
+positionIndex();
+document.getElementById('records').onclick=()=>{
+ const clips=[...document.querySelectorAll('.clips p')].map(p=>p.textContent.slice(2));
+ const results=[...document.querySelectorAll('.fieldlog section.record')].map((row,i)=>{
+ const cols=row.children;
+ const link=row.querySelector('a');
+ return {searchTool:"OpenAI web search",date:"2026-12-31",seoulTime:row.querySelector('b').textContent.split(' · ')[1],set:row.querySelector('b').textContent.startsWith('Seen')?'seen':'fresh',query:row.querySelector('p').textContent,rank:1,source:link.href,opening:clips['ABC'.indexOf(link.textContent.split(' ')[1])],openingVerdict:"Hold",fullAnswerEvidenceAndEditorialNotes:cols[2].textContent,fullPageVerdict:cols[1].textContent.split('→').pop().trim(),crossCheck:[...cols[2].querySelectorAll('a')].map(a=>a.href)};
+ });
+ document.querySelectorAll('.controlsAudit>p:has(a)').forEach((item,i)=>{
+ const opening=i?'티머니홈페이지 회원가입시 본인명의 휴대폰…':clips[0];
+ results.push({set:'control',date:'2026-12-31',searchTool:'OpenAI web search',seoulTime:i?'08:05:42':'08:05:38',query:item.querySelector('span').textContent,rank:1,source:item.querySelector('a').href,opening,openingVerdict:i?'Hold':'Accept for line',expected:i?'Hold':'Accept for line'});
+ });
+ const sources=document.querySelectorAll('.evidence a');
+ results.push({set:'case',date:'2026-12-31',searchTool:'OpenAI web search',seoulTime:'08:09:17',query:document.querySelector('.dated p[lang=ko]').textContent,
+ evidence:[
+ {rank:1,source:sources[2].href,excerpt:'서울특별시의 기후동행카드 30일권 운영 종료',decision:'Different product'},
+ {rank:2,source:sources[1].href,excerpt:'삼송, 원흥, 원당, 화정, 대곡, 백석, 마두, 정발산, 주엽, 대화',decision:'Historical station list'},
+ {rank:3,source:sources[4].href,decision:'Monthly product expansion proposal, not current short-pass coverage'},
+ {rank:4,source:sources[5].href,decision:'Repeats historical list, not independent current confirmation'},
+ {rank:5,source:sources[0].href,excerpt:document.querySelector('.evidence blockquote').textContent,decision:'2024 coverage only'}],
+ policyEffective:'2026-10-01',asOf:'2026-12-31',policy:sources[3].href,rule:document.querySelector('.evidence span[lang=ko]').textContent,verdict:'No, the short pass excludes Goyang.'});
+ results[results.length-1].recheck=Array.from(document.querySelectorAll('.stations>div'),row=>({query:row.querySelector('p').textContent,time:row.querySelector('b').textContent.slice(0,8),source:row.querySelector('a').href,rank:1,beforeAfter:row.querySelector('strong').textContent,assessment:row.querySelectorAll('p')[1].textContent}));
+ const promptParts=Array.from(document.querySelectorAll('.initial pre'),el=>el.textContent);
+ const replies=document.querySelectorAll('.response p[lang="ko"],.lastRun p[lang="ko"]');
+ results[results.length-1].modelRuns=Array.from(replies,(el,i)=>({
+  date:'2026-12-31',seoulTime:['08:15:21','08:15:37','08:17:35'][i],
+  model:'hermes3:8b',runtime:'Ollama',temperature:0,seed:42,num_ctx:2048,num_predict:180,
+  prompt:promptParts.slice(0,i+1).join('\n'),response:el.textContent,
+  rating:['Reject: insufficient evidence should have triggered a hold. The current rule says no.','Revise: correct decision, three sentences and unnecessary hedging.','Pass: correct scope, date, decision and length.'][i]
+ }));
+ const runs=results[results.length-1].modelRuns;
+ const suffixes=Array.from(document.querySelectorAll('.matrix pre'),p=>p.textContent);
+ document.querySelectorAll('.auditRow').forEach((row,i)=>{
+ const head=row.querySelector('b').textContent;
+ const prompt=[runs[0],runs[0],runs[1],runs[0],runs[1]][i].prompt+'\n'+[promptParts[2],suffixes[0],suffixes[0],suffixes[1],suffixes[1]][i];
+ runs.push({...runs[0],seoulTime:head.match(/[0-9]{2}:[0-9]{2}:[0-9]{2}/)[0],prompt,response:row.querySelector('p').textContent,rating:row.querySelector('p:last-child').textContent});
+ });
+ runs.forEach((r,i)=>{r.run='ABCDEFGH'[i];r.expected=[0,3,4,6].includes(i)?'Hold':'No, with policy and travel dates';});
+ results.sort((a,b)=>a.seoulTime.localeCompare(b.seoulTime));
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(results,null,2)],{type:'application/json'}));
+ link.download='seoul-search-review.json';
+ link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+};
+const koreanTrace=()=>{const text=trace.textContent;trace.replaceChildren();for(const part of text.split(/([가-힣]+(?: [가-힣]+)*)/)){const el=document.createElement('span');el.textContent=part;if(/[가-힣]/.test(part))el.lang='ko';trace.append(el)}};
+reader.addEventListener('click',koreanTrace);koreanTrace();
+const compare=document.createElement('div');
+compare.className='compare';
+reader.querySelectorAll('.sample').forEach((sample,i)=>{
+ const panel=document.createElement('div');
+ panel.innerHTML='<b>'+(i?'B · Identifying the man':'A · Using the telescope')+'</b>'+sample.querySelector('.arc').outerHTML+sample.querySelector('.translation').outerHTML;
+ compare.appendChild(panel);
+});
+reader.append(compare);
+
+</script>
+</body></html>
